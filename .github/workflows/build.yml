@@ -76,29 +76,37 @@ jobs:
           cat "$BUILDER/configs/plugins-openclash.config" >> .config
 
           # 3) 用上游 Settings.sh 改默认 IP 为 192.168.6.1（root/password 是固件默认，无需改）
-          export WRT_IP="$WRT_IP" WRT_THEME=aurora WRT_NAME=CWRT \
+          #    主题必须用 feed 里真实存在的包：这个 luci feed 只有 argon/bootstrap/material，
+          #    没有 aurora，写 aurora 会让 luci collections 依赖不存在的包 → Web 界面无主题
+          export WRT_IP="$WRT_IP" WRT_THEME=argon WRT_NAME=CWRT \
                  WRT_SSID=CWRT WRT_WORD=12345678 WRT_MARK=closwrt
           # Settings.sh 依赖 cwd=源码树，且会 add luci 基础包配置
           bash "$CI/Scripts/Settings.sh"
 
-          # 4) 只编译 CMCC A10 默认大分区布局（关掉 stock / ubootmod 两个设备，减少体积/时间）
+          # 4) 只编译 CMCC A10 默认大分区布局（关掉 stock 64M / ubootmod 两个变体）
+          #    注意：绝对不能关 CONFIG_TARGET_MULTI_PROFILE / CONFIG_TARGET_PER_DEVICE_ROOTFS，
+          #    设备符号名由它决定（CONFIG_TARGET_DEVICE_<target>_<subtarget>_DEVICE_<name>），
+          #    一旦关掉，defconfig 会把设备选择整条丢掉，编译不出任何 cmcc_a10 镜像。
           sed -i 's/^CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10-stock=y/# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10-stock is not set/' .config
           sed -i 's/^CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10-ubootmod=y/# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10-ubootmod is not set/' .config
-          # 关闭多 profile 分设备 rootfs，避免为 3 个设备各生成一套
-          sed -i 's/^CONFIG_TARGET_MULTI_PROFILE=y/# CONFIG_TARGET_MULTI_PROFILE is not set/' .config
-          sed -i 's/^CONFIG_TARGET_PER_DEVICE_ROOTFS=y/# CONFIG_TARGET_PER_DEVICE_ROOTFS is not set/' .config
 
           # 5) 归一化
           make defconfig
 
           # 6) 硬校验：设备 + 闭源驱动 + openclash 插件必须真的被选中
-          grep -qi 'CONFIG_TARGET_DEVICE_.*_DEVICE_cmcc_a10=y' .config || { echo 'MISSING DEVICE cmcc_a10' >&2; exit 1; }
+          if ! grep -qx 'CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10=y' .config; then
+            echo 'MISSING DEVICE cmcc_a10 —— 打印 .config 里的设备相关行排查：' >&2
+            grep -n 'cmcc_a10\|TARGET_MULTI_PROFILE\|TARGET_mediatek' .config >&2 || true
+            exit 1
+          fi
           for p in luci-app-openclash luci-app-vlmcsd luci-app-ddns kmod-mt_wifi kmod-mediatek_hnat; do
             grep -qx "CONFIG_PACKAGE_$p=y" .config || { echo "MISSING: $p" >&2; exit 1; }
           done
           grep -qx 'CONFIG_PACKAGE_luci-app-openlist=y' .config && { echo 'openlist must be disabled' >&2; exit 1; } || true
           grep -q "CONFIG_TARGET_DEVICE.*cmcc_a10-stock=y" .config && { echo 'stock device still on' >&2; exit 1; } || true
           echo "[verify] device + closed-driver + openclash plugins all set"
+          echo "=== device summary ==="
+          grep -E '^CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10' .config || true
           echo "=== plugin summary ==="
           grep -E '^CONFIG_PACKAGE_(luci-app-openclash|luci-app-vlmcsd|luci-app-ddns)=y$' .config
 

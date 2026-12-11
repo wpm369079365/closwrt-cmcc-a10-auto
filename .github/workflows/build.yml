@@ -93,13 +93,14 @@ jobs:
 
           # 6) 硬校验：设备 + 闭源驱动 + openclash 插件必须真的被选中
           grep -qi 'CONFIG_TARGET_DEVICE_.*_DEVICE_cmcc_a10=y' .config || { echo 'MISSING DEVICE cmcc_a10' >&2; exit 1; }
-          for p in luci-app-openclash luci-app-vlmcsd luci-app-ddns luci-app-openlist kmod-mt_wifi kmod-mediatek_hnat; do
+          for p in luci-app-openclash luci-app-vlmcsd luci-app-ddns kmod-mt_wifi kmod-mediatek_hnat; do
             grep -qx "CONFIG_PACKAGE_$p=y" .config || { echo "MISSING: $p" >&2; exit 1; }
           done
+          grep -qx 'CONFIG_PACKAGE_luci-app-openlist=y' .config && { echo 'openlist must be disabled' >&2; exit 1; } || true
           grep -q "CONFIG_TARGET_DEVICE.*cmcc_a10-stock=y" .config && { echo 'stock device still on' >&2; exit 1; } || true
           echo "[verify] device + closed-driver + openclash plugins all set"
           echo "=== plugin summary ==="
-          grep -E '^CONFIG_PACKAGE_(luci-app-openclash|luci-app-vlmcsd|luci-app-ddns|luci-app-openlist)=y$' .config
+          grep -E '^CONFIG_PACKAGE_(luci-app-openclash|luci-app-vlmcsd|luci-app-ddns)=y$' .config
 
       - name: Download packages
         run: |
@@ -129,7 +130,7 @@ jobs:
           ls -lh "$GITHUB_WORKSPACE/release"
           [ -n "$(ls -A "$GITHUB_WORKSPACE/release" 2>/dev/null)" ] || { echo 'NO ARTIFACTS' >&2; exit 1; }
           echo "=== plugin check from manifest ==="
-          grep -iE 'openclash|vlmcsd|ddns|openlist' "$GITHUB_WORKSPACE/release"/*.manifest | head -15 || true
+          grep -iE 'openclash|vlmcsd|ddns' "$GITHUB_WORKSPACE/release"/*.manifest | head -15 || true
 
       - name: Upload log
         if: always()
@@ -152,7 +153,7 @@ jobs:
             '登录: 192.168.6.1 / root / password' \
             '' \
             '插件:' \
-            '- openclash + kms(vlmcsd) + ddns + openlist' \
+            '- openclash + kms(vlmcsd) + ddns（不含 openlist）' \
             '- 保留联发科闭源驱动与 WED/PPE 硬件加速（mtwifi-cfg / turboacc-mtk）' \
             '' \
             '说明:' \

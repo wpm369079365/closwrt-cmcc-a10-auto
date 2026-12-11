@@ -1,0 +1,171 @@
+name: Build CMCC A10 firmware (openclash)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 20 * * *'   # 北京时间 04:00 每天
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cmcc-a10-openclash-build
+  cancel-in-progress: false
+
+env:
+  SRC_REPO: https://github.com/Yuzhii0718/immortalwrt-mt798x-6.6-padavanonly.git
+  SRC_BRANCH: openwrt-24.10-6.6
+  CI_REPO: https://github.com/Yuzhii0718/CloseWRT-CI-VIKINGYFY.git
+  WRT_IP: 192.168.6.1
+
+jobs:
+  build:
+    name: Build CMCC A10 (openclash)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout builder repo
+        uses: actions/checkout@v4
+        with:
+          path: builder
+
+      - name: Install build deps
+        run: |
+          sudo -E apt-get update
+          sudo -E apt-get full-upgrade -y
+          sudo -E apt-get autoremove --purge -y
+          sudo -E apt-get clean
+          sudo bash -c 'bash <(curl -sL https://build-scripts.immortalwrt.org/init_build_environment.sh)'
+          sudo -E systemctl daemon-reload
+          sudo mkdir -p /mnt/build_wrt
+          sudo chown "$USER:$USER" /mnt/build_wrt
+          sudo ln -s /mnt/build_wrt "$GITHUB_WORKSPACE/wrt"
+
+      - name: Clone CI helpers + OpenWrt source
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git clone --depth=1 "$CI_REPO" ci
+          git clone --depth=1 --single-branch --branch "$SRC_BRANCH" "$SRC_REPO" wrt
+          echo "SRC_HASH=$(git -C wrt log -1 --pretty=format:'%h')" >> "$GITHUB_ENV"
+          echo "SRC_SHA=$(git -C wrt rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Convert config files (dos2unix)
+        run: |
+          find "$GITHUB_WORKSPACE/ci" "$GITHUB_WORKSPACE/builder" -maxdepth 3 -type f \( -iname '*.sh' -o -iname '*.txt' \) \
+            -exec dos2unix {} \; -exec chmod +x {} \; 2>/dev/null || true
+
+      - name: Update feeds
+        run: |
+          cd "$GITHUB_WORKSPACE/wrt"
+          ./scripts/feeds update -a
+          ./scripts/feeds install -a
+
+      - name: Setup config (driver base + openclash plugins + login 192.168.6.1)
+        run: |
+          set -euo pipefail
+          BUILDER="$GITHUB_WORKSPACE/builder"
+          CI="$GITHUB_WORKSPACE/ci"
+          cd "$GITHUB_WORKSPACE/wrt"
+
+          # 1) 闭源驱动必需配置（设备 + MTK 闭源 WiFi/PPE 加速 + 系统组件）
+          cat "$CI/Config/MT7981-CMCC.txt" > .config
+          cat "$CI/Config/GENERAL.txt" >> .config
+
+          # 2) 精简用户插件 + openclash 系列（覆盖 GENERAL.txt 里的非必要插件）
+          cat "$BUILDER/configs/plugins-openclash.config" >> .config
+
+          # 3) 用上游 Settings.sh 改默认 IP 为 192.168.6.1（root/password 是固件默认，无需改）
+          export WRT_IP="$WRT_IP" WRT_THEME=aurora WRT_NAME=CWRT \
+                 WRT_SSID=CWRT WRT_WORD=12345678 WRT_MARK=closwrt
+          # Settings.sh 依赖 cwd=源码树，且会 add luci 基础包配置
+          bash "$CI/Scripts/Settings.sh"
+
+          # 4) 只编译 CMCC A10 默认大分区布局（关掉 stock / ubootmod 两个设备，减少体积/时间）
+          sed -i 's/^CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10-stock=y/# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10-stock is not set/' .config
+          sed -i 's/^CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10-ubootmod=y/# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10-ubootmod is not set/' .config
+          # 关闭多 profile 分设备 rootfs，避免为 3 个设备各生成一套
+          sed -i 's/^CONFIG_TARGET_MULTI_PROFILE=y/# CONFIG_TARGET_MULTI_PROFILE is not set/' .config
+          sed -i 's/^CONFIG_TARGET_PER_DEVICE_ROOTFS=y/# CONFIG_TARGET_PER_DEVICE_ROOTFS is not set/' .config
+
+          # 5) 归一化
+          make defconfig
+
+          # 6) 硬校验：设备 + 闭源驱动 + openclash 插件必须真的被选中
+          grep -qi 'CONFIG_TARGET_DEVICE_.*_DEVICE_cmcc_a10=y' .config || { echo 'MISSING DEVICE cmcc_a10' >&2; exit 1; }
+          for p in luci-app-openclash luci-app-vlmcsd luci-app-ddns luci-app-openlist kmod-mt_wifi kmod-mediatek_hnat; do
+            grep -qx "CONFIG_PACKAGE_$p=y" .config || { echo "MISSING: $p" >&2; exit 1; }
+          done
+          grep -q "CONFIG_TARGET_DEVICE.*cmcc_a10-stock=y" .config && { echo 'stock device still on' >&2; exit 1; } || true
+          echo "[verify] device + closed-driver + openclash plugins all set"
+          echo "=== plugin summary ==="
+          grep -E '^CONFIG_PACKAGE_(luci-app-openclash|luci-app-vlmcsd|luci-app-ddns|luci-app-openlist)=y$' .config
+
+      - name: Download packages
+        run: |
+          cd "$GITHUB_WORKSPACE/wrt"
+          make download -j$(nproc) || make download -j1
+
+      - name: Compile firmware
+        run: |
+          cd "$GITHUB_WORKSPACE/wrt"
+          set -o pipefail
+          make -j$(nproc) 2>&1 | tee "$GITHUB_WORKSPACE/build.log" || make -j1 V=s
+
+      - name: Collect artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/release"
+          cd "$GITHUB_WORKSPACE/wrt"
+          echo "=== all built images ==="
+          find bin/targets -type f -name '*.bin' -print
+          # 只取 cmcc_a10 默认布局的 factory / sysupgrade（非 stock / 非 ubootmod）
+          find bin/targets -type f -name 'cmcc_a10-squashfs-factory*.bin' \
+            ! -name '*stock*' ! -name '*ubootmod*' -exec cp -f {} "$GITHUB_WORKSPACE/release/" \;
+          find bin/targets -type f -name 'cmcc_a10-squashfs-sysupgrade*.bin' \
+            ! -name '*stock*' ! -name '*ubootmod*' -exec cp -f {} "$GITHUB_WORKSPACE/release/" \;
+          find bin/targets -type f -name '*.manifest' -exec cp -f {} "$GITHUB_WORKSPACE/release/" \;
+          echo "=== release dir ==="
+          ls -lh "$GITHUB_WORKSPACE/release"
+          [ -n "$(ls -A "$GITHUB_WORKSPACE/release" 2>/dev/null)" ] || { echo 'NO ARTIFACTS' >&2; exit 1; }
+          echo "=== plugin check from manifest ==="
+          grep -iE 'openclash|vlmcsd|ddns|openlist' "$GITHUB_WORKSPACE/release"/*.manifest | head -15 || true
+
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: ${{ github.workspace }}/build.log
+          if-no-files-found: ignore
+
+      - name: Create Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="cmcc-a10-openclash-$(date -u '+%Y.%m.%d-%H%M')"
+          BODY=$(cat <<EOF
+CMCC A10 (MT7981) 固件 — openclash（正常固件，不改防火墙）
+
+源码: $SRC_REPO @ ${SRC_SHA:-main}
+布局: 默认大分区 (ubi 112MB，匹配原厂现有分区)
+登录: 192.168.6.1 / root / password
+
+插件:
+- openclash + kms(vlmcsd) + ddns + openlist
+- 保留联发科闭源驱动与 WED/PPE 硬件加速（mtwifi-cfg / turboacc-mtk）
+
+说明:
+- 正常固件，不改防火墙/门控，硬件 offload 走原厂 nft flowtable
+- 出厂布局与你现在一致，可直接 sysupgrade 刷入
+
+WIFI 名称: CWRT / 密码: 12345678
+EOF
+          )
+          shopt -s nullglob
+          FILES=("$GITHUB_WORKSPACE"/release/*)
+          [ "${#FILES[@]}" -gt 0 ] || { echo 'No artifacts to release' >&2; exit 1; }
+          gh release create "$TAG" "${FILES[@]}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$TAG" --notes "$BODY"
+          echo "Released $TAG"

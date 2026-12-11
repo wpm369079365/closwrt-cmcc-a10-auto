@@ -144,24 +144,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="cmcc-a10-openclash-$(date -u '+%Y.%m.%d-%H%M')"
-          BODY=$(cat <<EOF
-CMCC A10 (MT7981) 固件 — openclash（正常固件，不改防火墙）
-
-源码: $SRC_REPO @ ${SRC_SHA:-main}
-布局: 默认大分区 (ubi 112MB，匹配原厂现有分区)
-登录: 192.168.6.1 / root / password
-
-插件:
-- openclash + kms(vlmcsd) + ddns + openlist
-- 保留联发科闭源驱动与 WED/PPE 硬件加速（mtwifi-cfg / turboacc-mtk）
-
-说明:
-- 正常固件，不改防火墙/门控，硬件 offload 走原厂 nft flowtable
-- 出厂布局与你现在一致，可直接 sysupgrade 刷入
-
-WIFI 名称: CWRT / 密码: 12345678
-EOF
-          )
+          BODY=$(printf '%s\n' \
+            'CMCC A10 (MT7981) 固件 — openclash（正常固件，不改防火墙）' \
+            '' \
+            "源码: ${SRC_REPO} @ ${SRC_SHA:-main}" \
+            '布局: 默认大分区 (ubi 112MB，匹配原厂现有分区)' \
+            '登录: 192.168.6.1 / root / password' \
+            '' \
+            '插件:' \
+            '- openclash + kms(vlmcsd) + ddns + openlist' \
+            '- 保留联发科闭源驱动与 WED/PPE 硬件加速（mtwifi-cfg / turboacc-mtk）' \
+            '' \
+            '说明:' \
+            '- 正常固件，不改防火墙/门控，硬件 offload 走原厂 nft flowtable' \
+            '- 出厂布局与你现在一致，可直接 sysupgrade 刷入' \
+            '' \
+            'WIFI 名称: CWRT / 密码: 12345678')
           shopt -s nullglob
           FILES=("$GITHUB_WORKSPACE"/release/*)
           [ "${#FILES[@]}" -gt 0 ] || { echo 'No artifacts to release' >&2; exit 1; }

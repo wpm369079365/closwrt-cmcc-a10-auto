@@ -128,16 +128,31 @@ jobs:
           cd "$GITHUB_WORKSPACE/wrt"
           echo "=== all built images ==="
           find bin/targets -type f -name '*.bin' -print
-          # 只取 cmcc_a10 默认布局的 factory / sysupgrade（非 stock / 非 ubootmod）
-          find bin/targets -type f -name 'cmcc_a10-squashfs-factory*.bin' \
-            ! -name '*stock*' ! -name '*ubootmod*' -exec cp -f {} "$GITHUB_WORKSPACE/release/" \;
-          find bin/targets -type f -name 'cmcc_a10-squashfs-sysupgrade*.bin' \
-            ! -name '*stock*' ! -name '*ubootmod*' -exec cp -f {} "$GITHUB_WORKSPACE/release/" \;
+          # 只取 cmcc_a10 默认布局的 factory / sysupgrade / initramfs-kernel
+          # 注意：产物真名带完整前缀，形如
+          #   immortalwrt-mediatek-filogic-cmcc_a10-squashfs-factory.bin
+          # find -name 是整名 glob 匹配，不是子串匹配，所以必须写成
+          #   *cmcc_a10-squashfs-factory*.bin
+          # 写成 cmcc_a10-squashfs-factory*.bin 永远匹配不到，release 里就只剩 manifest。
+          # -stock / -ubootmod / -256m 是另外的 profile，本固件只要默认大分区布局。
+          find bin/targets -type f -name '*cmcc_a10-squashfs-factory*.bin' \
+            ! -name '*stock*' ! -name '*ubootmod*' ! -name '*256m*' -exec cp -f {} "$GITHUB_WORKSPACE/release/" \;
+          find bin/targets -type f -name '*cmcc_a10-squashfs-sysupgrade*.bin' \
+            ! -name '*stock*' ! -name '*ubootmod*' ! -name '*256m*' -exec cp -f {} "$GITHUB_WORKSPACE/release/" \;
+          find bin/targets -type f -name '*cmcc_a10-initramfs-kernel*.bin' \
+            ! -name '*stock*' ! -name '*ubootmod*' ! -name '*256m*' -exec cp -f {} "$GITHUB_WORKSPACE/release/" \;
           find bin/targets -type f -name '*.manifest' -exec cp -f {} "$GITHUB_WORKSPACE/release/" \;
           echo "=== release dir ==="
           ls -lh "$GITHUB_WORKSPACE/release"
           [ -n "$(ls -A "$GITHUB_WORKSPACE/release" 2>/dev/null)" ] || { echo 'NO ARTIFACTS' >&2; exit 1; }
-          echo "=== plugin check from manifest ==="
+          # 硬校验：固件本体必须真的被收集到，否则 fail 而不是发一个空壳 release
+          if ! ls "$GITHUB_WORKSPACE/release"/*squashfs-factory*.bin >/dev/null 2>&1; then
+            echo 'FATAL: factory firmware not collected' >&2; exit 1
+          fi
+          if ! ls "$GITHUB_WORKSPACE/release"/*squashfs-sysupgrade*.bin >/dev/null 2>&1; then
+            echo 'FATAL: sysupgrade firmware not collected' >&2; exit 1
+          fi
+          echo '=== plugin check from manifest ==='
           grep -iE 'openclash|vlmcsd|ddns' "$GITHUB_WORKSPACE/release"/*.manifest | head -15 || true
 
       - name: Upload log

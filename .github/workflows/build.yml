@@ -1,1 +1,213 @@
-bmFtZTogQnVpbGQgQ01DQyBBMTAgZmlybXdhcmUgKG9wZW5jbGFzaCkKCm9uOgogIHdvcmtmbG93X2Rpc3BhdGNoOgogIHNjaGVkdWxlOgogICAgLSBjcm9uOiAnMCAyMCAqICogKicgICAjIOWMl+S6rOaXtumXtCAwNDowMCDmr4/lpKkKICBwdXNoOgogICAgYnJhbmNoZXM6IFsgbWFpbiBdCgpwZXJtaXNzaW9uczoKICBjb250ZW50czogd3JpdGUKCmNvbmN1cnJlbmN5OgogIGdyb3VwOiBjbWNjLWExMC1vcGVuY2xhc2gtYnVpbGQKICBjYW5jZWwtaW4tcHJvZ3Jlc3M6IGZhbHNlCgplbnY6CiAgU1JDX1JFUE86IGh0dHBzOi8vZ2l0aHViLmNvbS9ZdXpoaWkwNzE4L2ltbW9ydGFsd3J0LW10Nzk4eC02LjYtcGFkYXZhbm9ubHkuZ2l0CiAgU1JDX0JSQU5DSDogb3BlbndydC0yNC4xMC02LjYKICBDSV9SRVBPOiBodHRwczovL2dpdGh1Yi5jb20vWXV6aGlpMDcxOC9DbG9zZVdSVC1DSS1WSUtJTkdZRlkuZ2l0CiAgV1JUX0lQOiAxOTIuMTY4LjYuMQoKam9iczoKICBidWlsZDoKICAgIG5hbWU6IEJ1aWxkIENNQ0MgQTEwIChvcGVuY2xhc2gpCiAgICBydW5zLW9uOiB1YnVudHUtMjQuMDQKICAgIHN0ZXBzOgogICAgICAtIG5hbWU6IENoZWNrb3V0IGJ1aWxkZXIgcmVwbwogICAgICAgIHVzZXM6IGFjdGlvbnMvY2hlY2tvdXRAdjQKICAgICAgICB3aXRoOgogICAgICAgICAgcGF0aDogYnVpbGRlcgoKICAgICAgLSBuYW1lOiBJbnN0YWxsIGJ1aWxkIGRlcHMKICAgICAgICBydW46IHwKICAgICAgICAgIHN1ZG8gLUUgYXB0LWdldCB1cGRhdGUKICAgICAgICAgIHN1ZG8gLUUgYXB0LWdldCBmdWxsLXVwZ3JhZGUgLXkKICAgICAgICAgIHN1ZG8gLUUgYXB0LWdldCBhdXRvcmVtb3ZlIC0tcHVyZ2UgLXkKICAgICAgICAgIHN1ZG8gLUUgYXB0LWdldCBjbGVhbgogICAgICAgICAgc3VkbyBiYXNoIC1jICdiYXNoIDwoY3VybCAtc0wgaHR0cHM6Ly9idWlsZC1zY3JpcHRzLmltbW9ydGFsd3J0Lm9yZy9pbml0X2J1aWxkX2Vudmlyb25tZW50LnNoKScKICAgICAgICAgIHN1ZG8gLUUgc3lzdGVtY3RsIGRhZW1vbi1yZWxvYWQKICAgICAgICAgIHN1ZG8gbWtkaXIgLXAgL21udC9idWlsZF93cnQKICAgICAgICAgIHN1ZG8gY2hvd24gIiRVU0VSOiRVU0VSIiAvbW50L2J1aWxkX3dydAogICAgICAgICAgc3VkbyBsbiAtcyAvbW50L2J1aWxkX3dydCAiJEdJVEhVQl9XT1JLU1BBQ0Uvd3J0IgoKICAgICAgLSBuYW1lOiBDbG9uZSBDSSBoZWxwZXJzICsgT3BlbldydCBzb3VyY2UKICAgICAgICBydW46IHwKICAgICAgICAgIGNkICIkR0lUSFVCX1dPUktTUEFDRSIKICAgICAgICAgIGdpdCBjbG9uZSAtLWRlcHRoPTEgIiRDSV9SRVBPIiBjaQogICAgICAgICAgZ2l0IGNsb25lIC0tZGVwdGg9MSAtLXNpbmdsZS1icmFuY2ggLS1icmFuY2ggIiRTUkNfQlJBTkNIIiAiJFNSQ19SRVBPIiB3cnQKICAgICAgICAgIGVjaG8gIlNSQ19IQVNIPSQoZ2l0IC1DIHdydCBsb2cgLTEgLS1wcmV0dHk9Zm9ybWF0OiclaCcpIiA+PiAiJEdJVEhVQl9FTlYiCiAgICAgICAgICBlY2hvICJTUkNfU0hBPSQoZ2l0IC1DIHdydCByZXYtcGFyc2UgSEVBRCkiID4+ICIkR0lUSFVCX0VOViIKCiAgICAgIC0gbmFtZTogQ29udmVydCBjb25maWcgZmlsZXMgKGRvczJ1bml4KQogICAgICAgIHJ1bjogfAogICAgICAgICAgZmluZCAiJEdJVEhVQl9XT1JLU1BBQ0UvY2kiICIkR0lUSFVCX1dPUktTUEFDRS9idWlsZGVyIiAtbWF4ZGVwdGggMyAtdHlwZSBmIFwoIC1pbmFtZSAnKi5zaCcgLW8gLWluYW1lICcqLnR4dCcgXCkgXAogICAgICAgICAgICAtZXhlYyBkb3MydW5peCB7fSBcOyAtZXhlYyBjaG1vZCAreCB7fSBcOyAyPi9kZXYvbnVsbCB8fCB0cnVlCgogICAgICAtIG5hbWU6IEZpeCB1cHN0cmVhbSBTQUUgcGF0Y2ggKG1pc3NpbmcgZnVuY3Rpb24gZGVjbGFyYXRpb24pCiAgICAgICAgcnVuOiB8CiAgICAgICAgICBjZCAiJEdJVEhVQl9XT1JLU1BBQ0Uvd3J0IgogICAgICAgICAgUEFUQ0g9InBhY2thZ2UvbXRrL2RyaXZlcnMvbXRfd2lmaS9wYXRjaGVzLzAyMi1maXgtc2Flbmd1aW5lLnBhdGNoIgogICAgICAgICAgIyDkuIrmuLggYjY5YTBhNTQyIOWcqCBzYWUuYyDmlrDlop4gZGVsZXRlX3NhZWluc3RhbmNlX2VudHJ5KCkg5a6a5LmJ44CBCiAgICAgICAgICAjIOWcqCBtZ210X2VudHJ5dGIuYyDliqDkuobosIPnlKjvvIzljbTmvI/mjonlpLTmlofku7blo7DmmI7vvIzop6blj5EKICAgICAgICAgICMgLVdlcnJvcj1pbXBsaWNpdC1mdW5jdGlvbi1kZWNsYXJhdGlvbuOAgueUqOmaj+S7k+W6k+aPkOS6pOeahOS/ruato+eJiOimhuebluOAggogICAgICAgICAgY3AgIiRHSVRIVUJfV09SS1NQQUNFL2J1aWxkZXIvcGF0Y2hlcy8wMjItZml4LXNhZW5ndWluZS5wYXRjaCIgIiRQQVRDSCIKICAgICAgICAgIGVjaG8gIltmaXhdIFNBRSBwYXRjaCByZXBsYWNlZCB3aXRoIGRlY2xhcmF0aW9uLWZpeGVkIHZlcnNpb24iCgogICAgICAtIG5hbWU6IFVwZGF0ZSBmZWVkcwogICAgICAgIHJ1bjogfAogICAgICAgICAgY2QgIiRHSVRIVUJfV09SS1NQQUNFL3dydCIKICAgICAgICAgIC4vc2NyaXB0cy9mZWVkcyB1cGRhdGUgLWEKICAgICAgICAgIC4vc2NyaXB0cy9mZWVkcyBpbnN0YWxsIC1hCgogICAgICAtIG5hbWU6IFNldHVwIGNvbmZpZyAoZHJpdmVyIGJhc2UgKyBvcGVuY2xhc2ggcGx1Z2lucyArIGxvZ2luIDE5Mi4xNjguNi4xKQogICAgICAgIHJ1bjogfAogICAgICAgICAgc2V0IC1ldW8gcGlwZWZhaWwKICAgICAgICAgIEJVSUxERVI9IiRHSVRIVUJfV09SS1NQQUNFL2J1aWxkZXIiCiAgICAgICAgICBDST0iJEdJVEhVQl9XT1JLU1BBQ0UvY2kiCiAgICAgICAgICBjZCAiJEdJVEhVQl9XT1JLU1BBQ0Uvd3J0IgoKICAgICAgICAgICMgMSkg6Zet5rqQ6amx5Yqo5b+F6ZyA6YWN572u77yI6K6+5aSHICsgTVRLIOmXrea6kCBXaUZpL1BQRSDliqDpgJ8gKyDns7vnu5/nu4Tku7bvvIkKICAgICAgICAgIGNhdCAiJENJL0NvbmZpZy9NVDc5ODEtQ01DQy50eHQiID4gLmNvbmZpZwogICAgICAgICAgY2F0ICIkQ0kvQ29uZmlnL0dFTkVSQUwudHh0IiA+PiAuY29uZmlnCgogICAgICAgICAgIyAyKSDnsr7nroDnlKjmiLfmj5Lku7YgKyBvcGVuY2xhc2gg57O75YiX77yI6KaG55uWIEdFTkVSQUwudHh0IOmHjOeahOmdnuW/heimgeaPkuS7tu+8iQogICAgICAgICAgY2F0ICIkQlVJTERFUi9jb25maWdzL3BsdWdpbnMtb3BlbmNsYXNoLmNvbmZpZyIgPj4gLmNvbmZpZwoKICAgICAgICAgICMgMykg55So5LiK5ri4IFNldHRpbmdzLnNoIOaUuem7mOiupCBJUCDkuLogMTkyLjE2OC42LjHvvIhyb290L3Bhc3N3b3JkIOaYr+WbuuS7tum7mOiupO+8jOaXoOmcgOaUue+8iQogICAgICAgICAgIyAgICDkuLvpopjlv4XpobvnlKggZmVlZCDph4znnJ/lrp7lrZjlnKjnmoTljIXvvJrov5nkuKogbHVjaSBmZWVkIOWPquaciSBhcmdvbi9ib290c3RyYXAvbWF0ZXJpYWzvvIwKICAgICAgICAgICMgICAg5rKh5pyJIGF1cm9yYe+8jOWGmSBhdXJvcmEg5Lya6K6pIGx1Y2kgY29sbGVjdGlvbnMg5L6d6LWW5LiN5a2Y5Zyo55qE5YyFIOKGkiBXZWIg55WM6Z2i5peg5Li76aKYCiAgICAgICAgICBleHBvcnQgV1JUX0lQPSIkV1JUX0lQIiBXUlRfVEhFTUU9YXJnb24gV1JUX05BTUU9Q1dSVCBcCiAgICAgICAgICAgICAgICAgV1JUX1NTSUQ9Q1dSVCBXUlRfV09SRD0xMjM0NTY3OCBXUlRfTUFSSz1jbG9zd3J0CiAgICAgICAgICAjIFNldHRpbmdzLnNoIOS+nei1liBjd2Q95rqQ56CB5qCR77yM5LiU5LyaIGFkZCBsdWNpIOWfuuehgOWMhemFjee9rgogICAgICAgICAgYmFzaCAiJENJL1NjcmlwdHMvU2V0dGluZ3Muc2giCgogICAgICAgICAgIyAzLjUpIFNldHRpbmdzLnNoIOS5i+WQjuWGjeW8uuWItuemgeeUqCBERE5T77yM6Ziy5q2i5YW26L+95Yqg55qEIGx1Y2kg5Z+656GA5YyF6YeN5paw5omT5byACiAgICAgICAgICBzZWQgLWkgJ3MvXkNPTkZJR19QQUNLQUdFX2x1Y2ktYXBwLWRkbnM9eS8jIENPTkZJR19QQUNLQUdFX2x1Y2ktYXBwLWRkbnMgaXMgbm90IHNldC8nIC5jb25maWcKICAgICAgICAgIGZvciBwIGluIGx1Y2ktYXBwLWRkbnMgZGRucy1zY3JpcHRzIGx1Y2ktaTE4bi1kZG5zLXpoLWNuOyBkbwogICAgICAgICAgICBwcmludGYgJ0NPTkZJR19QQUNLQUdFXyVzPW5cbicgIiRwIiA+PiAuY29uZmlnCiAgICAgICAgICBkb25lCgogICAgICAgICAgIyA0KSDlj6rnvJbor5EgQ01DQyBBMTAg6buY6K6k5aSn5YiG5Yy65biD5bGA77yI5YWz5o6JIHN0b2NrIDY0TSAvIHVib290bW9kIOS4pOS4quWPmOS9k++8iQogICAgICAgICAgIyAgICDms6jmhI/vvJrnu53lr7nkuI3og73lhbMgQ09ORklHX1RBUkdFVF9NVUxUSV9QUk9GSUxFIC8gQ09ORklHX1RBUkdFVF9QRVJfREVWSUNFX1JPT1RGU++8jAogICAgICAgICAgIyAgICDorr7lpIfnrKblj7flkI3nlLHlroPlhrPlrprvvIhDT05GSUdfVEFSR0VUX0RFVklDRV88dGFyZ2V0Pl88c3VidGFyZ2V0Pl9ERVZJQ0VfPG5hbWU+77yJ77yMCiAgICAgICAgICAjICAgIOS4gOaXpuWFs+aOie+8jGRlZmNvbmZpZyDkvJrmiororr7lpIfpgInmi6nmlbTmnaHkuKLmjonvvIznvJbor5HkuI3lh7rku7vkvZUgY21jY19hMTAg6ZWc5YOP44CCCiAgICAgICAgICBzZWQgLWkgJ3MvXkNPTkZJR19UQVJHRVRfREVWSUNFX21lZGlhdGVrX2ZpbG9naWNfREVWSUNFX2NtY2NfYTEwLXN0b2NrPXkvIyBDT05GSUdfVEFSR0VUX0RFVklDRV9tZWRpYXRla19maWxvZ2ljX0RFVklDRV9jbWNjX2ExMC1zdG9jayBpcyBub3Qgc2V0LycgLmNvbmZpZwogICAgICAgICAgc2VkIC1pICdzL15DT05GSUdfVEFSR0VUX0RFVklDRV9tZWRpYXRla19maWxvZ2ljX0RFVklDRV9jbWNjX2ExMC11Ym9vdG1vZD15LyMgQ09ORklHX1RBUkdFVF9ERVZJQ0VfbWVkaWF0ZWtfZmlsb2dpY19ERVZJQ0VfY21jY19hMTAtdWJvb3Rtb2QgaXMgbm90IHNldC8nIC5jb25maWcKCiAgICAgICAgICAjIDUpIOW9kuS4gOWMlgogICAgICAgICAgbWFrZSBkZWZjb25maWcKCiAgICAgICAgICAjIDYpIOehrOagoemqjO+8muiuvuWkhyArIOmXrea6kOmpseWKqCArIG9wZW5jbGFzaCDmj5Lku7blv4XpobvnnJ/nmoTooqvpgInkuK0KICAgICAgICAgIGlmICEgZ3JlcCAtcXggJ0NPTkZJR19UQVJHRVRfREVWSUNFX21lZGlhdGVrX2ZpbG9naWNfREVWSUNFX2NtY2NfYTEwPXknIC5jb25maWc7IHRoZW4KICAgICAgICAgICAgZWNobyAnTUlTU0lORyBERVZJQ0UgY21jY19hMTAg4oCU4oCUIOaJk+WNsCAuY29uZmlnIOmHjOeahOiuvuWkh+ebuOWFs+ihjOaOkuafpe+8micgPiYyCiAgICAgICAgICAgIGdyZXAgLW4gJ2NtY2NfYTEwXHxUQVJHRVRfTVVMVElfUFJPRklMRVx8VEFSR0VUX21lZGlhdGVrJyAuY29uZmlnID4mMiB8fCB0cnVlCiAgICAgICAgICAgIGV4aXQgMQogICAgICAgICAgZmkKICAgICAgICAgIGZvciBwIGluIGx1Y2ktYXBwLW9wZW5jbGFzaCBsdWNpLWFwcC12bG1jc2Qga21vZC1tdF93aWZpIGttb2QtbWVkaWF0ZWtfaG5hdDsgZG8KICAgICAgICAgICAgZ3JlcCAtcXggIkNPTkZJR19QQUNLQUdFXyRwPXkiIC5jb25maWcgfHwgeyBlY2hvICJNSVNTSU5HOiAkcCIgPiYyOyBleGl0IDE7IH0KICAgICAgICAgIGRvbmUKICAgICAgICAgIGdyZXAgLXF4ICdDT05GSUdfUEFDS0FHRV9sdWNpLWFwcC1vcGVubGlzdD15JyAuY29uZmlnICYmIHsgZWNobyAnb3Blbmxpc3QgbXVzdCBiZSBkaXNhYmxlZCcgPiYyOyBleGl0IDE7IH0gfHwgdHJ1ZQogICAgICAgICAgZ3JlcCAtcXggJ0NPTkZJR19QQUNLQUdFX2x1Y2ktYXBwLWRkbnM9eScgLmNvbmZpZyAmJiB7IGVjaG8gJ2RkbnMgbXVzdCBiZSBkaXNhYmxlZCcgPiYyOyBleGl0IDE7IH0gfHwgdHJ1ZQogICAgICAgICAgZ3JlcCAtcSAiQ09ORklHX1RBUkdFVF9ERVZJQ0UuKmNtY2NfYTEwLXN0b2NrPXkiIC5jb25maWcgJiYgeyBlY2hvICdzdG9jayBkZXZpY2Ugc3RpbGwgb24nID4mMjsgZXhpdCAxOyB9IHx8IHRydWUKICAgICAgICAgIGVjaG8gIlt2ZXJpZnldIGRldmljZSArIGNsb3NlZC1kcml2ZXIgKyBvcGVuY2xhc2ggcGx1Z2lucyBhbGwgc2V0IgogICAgICAgICAgZWNobyAiPT09IGRldmljZSBzdW1tYXJ5ID09PSIKICAgICAgICAgIGdyZXAgLUUgJ15DT05GSUdfVEFSR0VUX0RFVklDRV9tZWRpYXRla19maWxvZ2ljX0RFVklDRV9jbWNjX2ExMCcgLmNvbmZpZyB8fCB0cnVlCiAgICAgICAgICBlY2hvICI9PT0gcGx1Z2luIHN1bW1hcnkgPT09IgogICAgICAgICAgZ3JlcCAtRSAnXkNPTkZJR19QQUNLQUdFXyhsdWNpLWFwcC1vcGVuY2xhc2h8bHVjaS1hcHAtdmxtY3NkKT15JCcgLmNvbmZpZwoKICAgICAgLSBuYW1lOiBEb3dubG9hZCBwYWNrYWdlcwogICAgICAgIHJ1bjogfAogICAgICAgICAgY2QgIiRHSVRIVUJfV09SS1NQQUNFL3dydCIKICAgICAgICAgIG1ha2UgZG93bmxvYWQgLWokKG5wcm9jKSB8fCBtYWtlIGRvd25sb2FkIC1qMQoKICAgICAgLSBuYW1lOiBDb21waWxlIGZpcm13YXJlCiAgICAgICAgcnVuOiB8CiAgICAgICAgICBjZCAiJEdJVEhVQl9XT1JLU1BBQ0Uvd3J0IgogICAgICAgICAgc2V0IC1vIHBpcGVmYWlsCiAgICAgICAgICBtYWtlIC1qJChucHJvYykgMj4mMSB8IHRlZSAiJEdJVEhVQl9XT1JLU1BBQ0UvYnVpbGQubG9nIiB8fCBtYWtlIC1qMSBWPXMKCiAgICAgIC0gbmFtZTogQ29sbGVjdCBhcnRpZmFjdHMKICAgICAgICBydW46IHwKICAgICAgICAgIHNldCAtZXVvIHBpcGVmYWlsCiAgICAgICAgICBta2RpciAtcCAiJEdJVEhVQl9XT1JLU1BBQ0UvcmVsZWFzZSIKICAgICAgICAgIGNkICIkR0lUSFVCX1dPUktTUEFDRS93cnQiCiAgICAgICAgICBlY2hvICI9PT0gYWxsIGJ1aWx0IGltYWdlcyA9PT0iCiAgICAgICAgICBmaW5kIGJpbi90YXJnZXRzIC10eXBlIGYgLW5hbWUgJyouYmluJyAtcHJpbnQKICAgICAgICAgICMg5Y+q5Y+WIGNtY2NfYTEwIOm7mOiupOW4g+WxgOeahCBmYWN0b3J5IC8gc3lzdXBncmFkZSAvIGluaXRyYW1mcy1rZXJuZWwKICAgICAgICAgICMg5rOo5oSP77ya5Lqn54mp55yf5ZCN5bim5a6M5pW05YmN57yA77yM5b2i5aaCCiAgICAgICAgICAjICAgaW1tb3J0YWx3cnQtbWVkaWF0ZWstZmlsb2dpYy1jbWNjX2ExMC1zcXVhc2hmcy1mYWN0b3J5LmJpbgogICAgICAgICAgIyBmaW5kIC1uYW1lIOaYr+aVtOWQjSBnbG9iIOWMuemFje+8jOS4jeaYr+WtkOS4suWMuemFje+8jOaJgOS7peW/hemhu+WGmeaIkAogICAgICAgICAgIyAgICpjbWNjX2ExMC1zcXVhc2hmcy1mYWN0b3J5Ki5iaW4KICAgICAgICAgICMg5YaZ5oiQIGNtY2NfYTEwLXNxdWFzaGZzLWZhY3RvcnkqLmJpbiDmsLjov5zljLnphY3kuI3liLDvvIxyZWxlYXNlIOmHjOWwseWPquWJqSBtYW5pZmVzdOOAggogICAgICAgICAgIyAtc3RvY2sgLyAtdWJvb3Rtb2QgLyAtMjU2bSDmmK/lj6blpJbnmoQgcHJvZmlsZe+8jOacrOWbuuS7tuWPquimgem7mOiupOWkp+WIhuWMuuW4g+WxgOOAggogICAgICAgICAgZmluZCBiaW4vdGFyZ2V0cyAtdHlwZSBmIC1uYW1lICcqY21jY19hMTAtc3F1YXNoZnMtZmFjdG9yeSouYmluJyBcCiAgICAgICAgICAgICEgLW5hbWUgJypzdG9jayonICEgLW5hbWUgJyp1Ym9vdG1vZConICEgLW5hbWUgJyoyNTZtKicgLWV4ZWMgY3AgLWYge30gIiRHSVRIVUJfV09SS1NQQUNFL3JlbGVhc2UvIiBcOwogICAgICAgICAgZmluZCBiaW4vdGFyZ2V0cyAtdHlwZSBmIC1uYW1lICcqY21jY19hMTAtc3F1YXNoZnMtc3lzdXBncmFkZSouYmluJyBcCiAgICAgICAgICAgICEgLW5hbWUgJypzdG9jayonICEgLW5hbWUgJyp1Ym9vdG1vZConICEgLW5hbWUgJyoyNTZtKicgLWV4ZWMgY3AgLWYge30gIiRHSVRIVUJfV09SS1NQQUNFL3JlbGVhc2UvIiBcOwogICAgICAgICAgZmluZCBiaW4vdGFyZ2V0cyAtdHlwZSBmIC1uYW1lICcqY21jY19hMTAtaW5pdHJhbWZzLWtlcm5lbCouYmluJyBcCiAgICAgICAgICAgICEgLW5hbWUgJypzdG9jayonICEgLW5hbWUgJyp1Ym9vdG1vZConICEgLW5hbWUgJyoyNTZtKicgLWV4ZWMgY3AgLWYge30gIiRHSVRIVUJfV09SS1NQQUNFL3JlbGVhc2UvIiBcOwogICAgICAgICAgZmluZCBiaW4vdGFyZ2V0cyAtdHlwZSBmIC1uYW1lICcqLm1hbmlmZXN0JyAtZXhlYyBjcCAtZiB7fSAiJEdJVEhVQl9XT1JLU1BBQ0UvcmVsZWFzZS8iIFw7CiAgICAgICAgICBlY2hvICI9PT0gcmVsZWFzZSBkaXIgPT09IgogICAgICAgICAgbHMgLWxoICIkR0lUSFVCX1dPUktTUEFDRS9yZWxlYXNlIgogICAgICAgICAgWyAtbiAiJChscyAtQSAiJEdJVEhVQl9XT1JLU1BBQ0UvcmVsZWFzZSIgMj4vZGV2L251bGwpIiBdIHx8IHsgZWNobyAnTk8gQVJUSUZBQ1RTJyA+JjI7IGV4aXQgMTsgfQogICAgICAgICAgIyDnoazmoKHpqozvvJrlm7rku7bmnKzkvZPlv4XpobvnnJ/nmoTooqvmlLbpm4bliLDvvIzlkKbliJkgZmFpbCDogIzkuI3mmK/lj5HkuIDkuKrnqbrlo7MgcmVsZWFzZQogICAgICAgICAgaWYgISBscyAiJEdJVEhVQl9XT1JLU1BBQ0UvcmVsZWFzZSIvKnNxdWFzaGZzLWZhY3RvcnkqLmJpbiA+L2Rldi9udWxsIDI+JjE7IHRoZW4KICAgICAgICAgICAgZWNobyAnRkFUQUw6IGZhY3RvcnkgZmlybXdhcmUgbm90IGNvbGxlY3RlZCcgPiYyOyBleGl0IDEKICAgICAgICAgIGZpCiAgICAgICAgICBpZiAhIGxzICIkR0lUSFVCX1dPUktTUEFDRS9yZWxlYXNlIi8qc3F1YXNoZnMtc3lzdXBncmFkZSouYmluID4vZGV2L251bGwgMj4mMTsgdGhlbgogICAgICAgICAgICBlY2hvICdGQVRBTDogc3lzdXBncmFkZSBmaXJtd2FyZSBub3QgY29sbGVjdGVkJyA+JjI7IGV4aXQgMQogICAgICAgICAgZmkKICAgICAgICAgIGVjaG8gJz09PSBwbHVnaW4gY2hlY2sgZnJvbSBtYW5pZmVzdCA9PT0nCiAgICAgICAgICBncmVwIC1pRSAnb3BlbmNsYXNofHZsbWNzZCcgIiRHSVRIVUJfV09SS1NQQUNFL3JlbGVhc2UiLyoubWFuaWZlc3QgfCBoZWFkIC0xNSB8fCB0cnVlCiAgICAgICAgICBpZiBncmVwIC1xaSAnZGRucycgIiRHSVRIVUJfV09SS1NQQUNFL3JlbGVhc2UiLyoubWFuaWZlc3Q7IHRoZW4KICAgICAgICAgICAgZWNobyAnV0FSTklORzogZGRucyBzdGlsbCBwcmVzZW50IGluIG1hbmlmZXN0JyA+JjIKICAgICAgICAgIGZpCgogICAgICAtIG5hbWU6IFVwbG9hZCBsb2cKICAgICAgICBpZjogYWx3YXlzKCkKICAgICAgICB1c2VzOiBhY3Rpb25zL3VwbG9hZC1hcnRpZmFjdEB2NAogICAgICAgIHdpdGg6CiAgICAgICAgICBuYW1lOiBidWlsZC1sb2cKICAgICAgICAgIHBhdGg6ICR7eyBnaXRodWIud29ya3NwYWNlIH19L2J1aWxkLmxvZwogICAgICAgICAgaWYtbm8tZmlsZXMtZm91bmQ6IGlnbm9yZQoKICAgICAgLSBuYW1lOiBDcmVhdGUgUmVsZWFzZQogICAgICAgIGVudjoKICAgICAgICAgIEdIX1RPS0VOOiAke3sgZ2l0aHViLnRva2VuIH19CiAgICAgICAgcnVuOiB8CiAgICAgICAgICBUQUc9ImNtY2MtYTEwLW9wZW5jbGFzaC0kKGRhdGUgLXUgJyslWS4lbS4lZC0lSCVNJykiCiAgICAgICAgICBCT0RZPSQocHJpbnRmICclc1xuJyBcCiAgICAgICAgICAgICdDTUNDIEExMCAoTVQ3OTgxKSDlm7rku7Yg4oCUIG9wZW5jbGFzaO+8iOato+W4uOWbuuS7tu+8jOS4jeaUuemYsueBq+Wime+8iScgXAogICAgICAgICAgICAnJyBcCiAgICAgICAgICAgICLmupDnoIE6ICR7U1JDX1JFUE99IEAgJHtTUkNfU0hBOi1tYWlufSIgXAogICAgICAgICAgICAn5biD5bGAOiDpu5jorqTlpKfliIbljLogKHViaSAxMTJNQu+8jOWMuemFjeWOn+WOgueOsOacieWIhuWMuiknIFwKICAgICAgICAgICAgJ+eZu+W9lTogMTkyLjE2OC42LjEgLyByb290IC8gcGFzc3dvcmQnIFwKICAgICAgICAgICAgJycgXAogICAgICAgICAgICAn5o+S5Lu2OicgXAogICAgICAgICAgICAnLSBvcGVuY2xhc2ggKyBrbXModmxtY3NkKe+8iOS4jeWQqyBvcGVubGlzdCAvIGRkbnPvvIknIFwKICAgICAgICAgICAgJy0g5L+d55WZ6IGU5Y+R56eR6Zet5rqQ6amx5Yqo5LiOIFdFRC9QUEUg56Gs5Lu25Yqg6YCf77yIbXR3aWZpLWNmZyAvIHR1cmJvYWNjLW10a++8iScgXAogICAgICAgICAgICAnJyBcCiAgICAgICAgICAgICfor7TmmI46JyBcCiAgICAgICAgICAgICctIOato+W4uOWbuuS7tu+8jOS4jeaUuemYsueBq+WimS/pl6jmjqfvvIznoazku7Ygb2ZmbG9hZCDotbDljp/ljoIgbmZ0IGZsb3d0YWJsZScgXAogICAgICAgICAgICAnLSDlh7rljoLluIPlsYDkuI7kvaDnjrDlnKjkuIDoh7TvvIzlj6/nm7TmjqUgc3lzdXBncmFkZSDliLflhaUnIFwKICAgICAgICAgICAgJycgXAogICAgICAgICAgICAnV0lGSSDlkI3np7A6IENXUlQgLyDlr4bnoIE6IDEyMzQ1Njc4JykKICAgICAgICAgIHNob3B0IC1zIG51bGxnbG9iCiAgICAgICAgICBGSUxFUz0oIiRHSVRIVUJfV09SS1NQQUNFIi9yZWxlYXNlLyopCiAgICAgICAgICBbICIkeyNGSUxFU1tAXX0iIC1ndCAwIF0gfHwgeyBlY2hvICdObyBhcnRpZmFjdHMgdG8gcmVsZWFzZScgPiYyOyBleGl0IDE7IH0KICAgICAgICAgIGdoIHJlbGVhc2UgY3JlYXRlICIkVEFHIiAiJHtGSUxFU1tAXX0iIFwKICAgICAgICAgICAgLS1yZXBvICIkR0lUSFVCX1JFUE9TSVRPUlkiIFwKICAgICAgICAgICAgLS10aXRsZSAiJFRBRyIgLS1ub3RlcyAiJEJPRFkiCiAgICAgICAgICBlY2hvICJSZWxlYXNlZCAkVEFHIgo=
+name: Build CMCC A10 firmware (openclash)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 20 * * *'   # 北京时间 04:00 每天
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cmcc-a10-openclash-build
+  cancel-in-progress: false
+
+env:
+  SRC_REPO: https://github.com/Yuzhii0718/immortalwrt-mt798x-6.6-padavanonly.git
+  SRC_BRANCH: openwrt-24.10-6.6
+  CI_REPO: https://github.com/Yuzhii0718/CloseWRT-CI-VIKINGYFY.git
+  WRT_IP: 192.168.6.1
+
+jobs:
+  build:
+    name: Build CMCC A10 (openclash)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout builder repo
+        uses: actions/checkout@v4
+        with:
+          path: builder
+
+      - name: Install build deps
+        run: |
+          sudo -E apt-get update
+          sudo -E apt-get full-upgrade -y
+          sudo -E apt-get autoremove --purge -y
+          sudo -E apt-get clean
+          sudo bash -c 'bash <(curl -sL https://build-scripts.immortalwrt.org/init_build_environment.sh)'
+          sudo -E systemctl daemon-reload
+          sudo mkdir -p /mnt/build_wrt
+          sudo chown "$USER:$USER" /mnt/build_wrt
+          sudo ln -s /mnt/build_wrt "$GITHUB_WORKSPACE/wrt"
+
+      - name: Clone CI helpers + OpenWrt source
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git clone --depth=1 "$CI_REPO" ci
+          git clone --depth=1 --single-branch --branch "$SRC_BRANCH" "$SRC_REPO" wrt
+          echo "SRC_HASH=$(git -C wrt log -1 --pretty=format:'%h')" >> "$GITHUB_ENV"
+          echo "SRC_SHA=$(git -C wrt rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Convert config files (dos2unix)
+        run: |
+          find "$GITHUB_WORKSPACE/ci" "$GITHUB_WORKSPACE/builder" -maxdepth 3 -type f \( -iname '*.sh' -o -iname '*.txt' \) \
+            -exec dos2unix {} \; -exec chmod +x {} \; 2>/dev/null || true
+
+      - name: Fix upstream SAE patch (missing function declaration)
+        run: |
+          cd "$GITHUB_WORKSPACE/wrt"
+          PATCH="package/mtk/drivers/mt_wifi/patches/022-fix-saenguine.patch"
+          # 上游 b69a0a542 在 sae.c 新增 delete_saeinstance_entry() 定义、
+          # 在 mgmt_entrytb.c 加了调用，却漏掉头文件声明，触发
+          # -Werror=implicit-function-declaration。用随仓库提交的修正版覆盖。
+          cp "$GITHUB_WORKSPACE/builder/patches/022-fix-saenguine.patch" "$PATCH"
+          echo "[fix] SAE patch replaced with declaration-fixed version"
+
+      - name: Update feeds
+        run: |
+          cd "$GITHUB_WORKSPACE/wrt"
+          ./scripts/feeds update -a
+          ./scripts/feeds install -a
+
+      - name: Setup config (driver base + openclash plugins + login 192.168.6.1)
+        run: |
+          set -euo pipefail
+          BUILDER="$GITHUB_WORKSPACE/builder"
+          CI="$GITHUB_WORKSPACE/ci"
+          cd "$GITHUB_WORKSPACE/wrt"
+
+          # 1) 闭源驱动必需配置（设备 + MTK 闭源 WiFi/PPE 加速 + 系统组件）
+          cat "$CI/Config/MT7981-CMCC.txt" > .config
+          cat "$CI/Config/GENERAL.txt" >> .config
+
+          # 2) 精简用户插件 + openclash 系列（覆盖 GENERAL.txt 里的非必要插件）
+          cat "$BUILDER/configs/plugins-openclash.config" >> .config
+
+          # 3) 用上游 Settings.sh 改默认 IP 为 192.168.6.1（root/password 是固件默认，无需改）
+          #    主题必须用 feed 里真实存在的包：这个 luci feed 只有 argon/bootstrap/material，
+          #    没有 aurora，写 aurora 会让 luci collections 依赖不存在的包 → Web 界面无主题
+          export WRT_IP="$WRT_IP" WRT_THEME=argon WRT_NAME=CWRT \
+                 WRT_SSID=CWRT WRT_WORD=12345678 WRT_MARK=closwrt
+          # Settings.sh 依赖 cwd=源码树，且会 add luci 基础包配置
+          bash "$CI/Scripts/Settings.sh"
+
+          # 3.5) Settings.sh 之后再强制禁用 DDNS，防止其追加的 luci 基础包重新打开
+          sed -i 's/^CONFIG_PACKAGE_luci-app-ddns=y/# CONFIG_PACKAGE_luci-app-ddns is not set/' .config
+          for p in luci-app-ddns ddns-scripts luci-i18n-ddns-zh-cn; do
+            printf 'CONFIG_PACKAGE_%s=n\n' "$p" >> .config
+          done
+
+          # 4) 只编译 CMCC A10 默认大分区布局（关掉 stock 64M / ubootmod 两个变体）
+          #    注意：绝对不能关 CONFIG_TARGET_MULTI_PROFILE / CONFIG_TARGET_PER_DEVICE_ROOTFS，
+          #    设备符号名由它决定（CONFIG_TARGET_DEVICE_<target>_<subtarget>_DEVICE_<name>），
+          #    一旦关掉，defconfig 会把设备选择整条丢掉，编译不出任何 cmcc_a10 镜像。
+          sed -i 's/^CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10-stock=y/# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10-stock is not set/' .config
+          sed -i 's/^CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10-ubootmod=y/# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10-ubootmod is not set/' .config
+
+          # 5) 归一化
+          make defconfig
+
+          # 6) 硬校验：设备 + 闭源驱动 + openclash 插件必须真的被选中
+          if ! grep -qx 'CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10=y' .config; then
+            echo 'MISSING DEVICE cmcc_a10 —— 打印 .config 里的设备相关行排查：' >&2
+            grep -n 'cmcc_a10\|TARGET_MULTI_PROFILE\|TARGET_mediatek' .config >&2 || true
+            exit 1
+          fi
+          for p in luci-app-openclash luci-app-vlmcsd kmod-mt_wifi kmod-mediatek_hnat; do
+            grep -qx "CONFIG_PACKAGE_$p=y" .config || { echo "MISSING: $p" >&2; exit 1; }
+          done
+          grep -qx 'CONFIG_PACKAGE_luci-app-openlist=y' .config && { echo 'openlist must be disabled' >&2; exit 1; } || true
+          grep -qx 'CONFIG_PACKAGE_luci-app-ddns=y' .config && { echo 'ddns must be disabled' >&2; exit 1; } || true
+          grep -q "CONFIG_TARGET_DEVICE.*cmcc_a10-stock=y" .config && { echo 'stock device still on' >&2; exit 1; } || true
+          echo "[verify] device + closed-driver + openclash plugins all set"
+          echo "=== device summary ==="
+          grep -E '^CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10' .config || true
+          echo "=== plugin summary ==="
+          grep -E '^CONFIG_PACKAGE_(luci-app-openclash|luci-app-vlmcsd)=y$' .config
+
+      - name: Download packages
+        run: |
+          cd "$GITHUB_WORKSPACE/wrt"
+          make download -j$(nproc) || make download -j1
+
+      - name: Compile firmware
+        run: |
+          cd "$GITHUB_WORKSPACE/wrt"
+          set -o pipefail
+          make -j$(nproc) 2>&1 | tee "$GITHUB_WORKSPACE/build.log" || make -j1 V=s
+
+      - name: Collect artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/release"
+          cd "$GITHUB_WORKSPACE/wrt"
+          echo "=== all built images ==="
+          find bin/targets -type f -name '*.bin' -print
+          # 只取 cmcc_a10 默认布局的 factory / sysupgrade / initramfs-kernel
+          # 注意：产物真名带完整前缀，形如
+          #   immortalwrt-mediatek-filogic-cmcc_a10-squashfs-factory.bin
+          # find -name 是整名 glob 匹配，不是子串匹配，所以必须写成
+          #   *cmcc_a10-squashfs-factory*.bin
+          # 写成 cmcc_a10-squashfs-factory*.bin 永远匹配不到，release 里就只剩 manifest。
+          # -stock / -ubootmod / -256m 是另外的 profile，本固件只要默认大分区布局。
+          find bin/targets -type f -name '*cmcc_a10-squashfs-factory*.bin' \
+            ! -name '*stock*' ! -name '*ubootmod*' ! -name '*256m*' -exec cp -f {} "$GITHUB_WORKSPACE/release/" \;
+          find bin/targets -type f -name '*cmcc_a10-squashfs-sysupgrade*.bin' \
+            ! -name '*stock*' ! -name '*ubootmod*' ! -name '*256m*' -exec cp -f {} "$GITHUB_WORKSPACE/release/" \;
+          find bin/targets -type f -name '*cmcc_a10-initramfs-kernel*.bin' \
+            ! -name '*stock*' ! -name '*ubootmod*' ! -name '*256m*' -exec cp -f {} "$GITHUB_WORKSPACE/release/" \;
+          find bin/targets -type f -name '*.manifest' -exec cp -f {} "$GITHUB_WORKSPACE/release/" \;
+          echo "=== release dir ==="
+          ls -lh "$GITHUB_WORKSPACE/release"
+          [ -n "$(ls -A "$GITHUB_WORKSPACE/release" 2>/dev/null)" ] || { echo 'NO ARTIFACTS' >&2; exit 1; }
+          # 硬校验：固件本体必须真的被收集到，否则 fail 而不是发一个空壳 release
+          if ! ls "$GITHUB_WORKSPACE/release"/*squashfs-factory*.bin >/dev/null 2>&1; then
+            echo 'FATAL: factory firmware not collected' >&2; exit 1
+          fi
+          if ! ls "$GITHUB_WORKSPACE/release"/*squashfs-sysupgrade*.bin >/dev/null 2>&1; then
+            echo 'FATAL: sysupgrade firmware not collected' >&2; exit 1
+          fi
+          echo '=== plugin check from manifest ==='
+          grep -iE 'openclash|vlmcsd' "$GITHUB_WORKSPACE/release"/*.manifest | head -15 || true
+          if grep -qi 'ddns' "$GITHUB_WORKSPACE/release"/*.manifest; then
+            echo 'WARNING: ddns still present in manifest' >&2
+          fi
+
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: ${{ github.workspace }}/build.log
+          if-no-files-found: ignore
+
+      - name: Create Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="cmcc-a10-openclash-$(date -u '+%Y.%m.%d-%H%M')"
+          BODY=$(printf '%s\n' \
+            'CMCC A10 (MT7981) 固件 — openclash（正常固件，不改防火墙）' \
+            '' \
+            "源码: ${SRC_REPO} @ ${SRC_SHA:-main}" \
+            '布局: 默认大分区 (ubi 112MB，匹配原厂现有分区)' \
+            '登录: 192.168.6.1 / root / password' \
+            '' \
+            '插件:' \
+            '- openclash + kms(vlmcsd)（不含 openlist / ddns）' \
+            '- 保留联发科闭源驱动与 WED/PPE 硬件加速（mtwifi-cfg / turboacc-mtk）' \
+            '' \
+            '说明:' \
+            '- 正常固件，不改防火墙/门控，硬件 offload 走原厂 nft flowtable' \
+            '- 出厂布局与你现在一致，可直接 sysupgrade 刷入' \
+            '' \
+            'WIFI 名称: CWRT / 密码: 12345678')
+          shopt -s nullglob
+          FILES=("$GITHUB_WORKSPACE"/release/*)
+          [ "${#FILES[@]}" -gt 0 ] || { echo 'No artifacts to release' >&2; exit 1; }
+          gh release create "$TAG" "${FILES[@]}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$TAG" --notes "$BODY"
+          echo "Released $TAG"
